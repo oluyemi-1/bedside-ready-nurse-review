@@ -1,0 +1,188 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bedside Ready: nurse review pack for the Clinical Skills Lab</title>
+<style>
+  :root { --teal: #015160; --ink: #1d2b30; --muted: #5b6b70; --line: #d9e2e4; --bg: #f6f8f8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--teal); color: #fff; padding: 28px 20px; }
+  header h1 { margin: 0 auto; max-width: 1100px; font-size: 1.6rem; }
+  header p { margin: 6px auto 0; max-width: 1100px; opacity: .85; }
+  main { max-width: 1100px; margin: 0 auto; padding: 8px 20px 60px; }
+  h2 { color: var(--teal); margin-top: 40px; border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: .92rem; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+  th { background: #eaf1f2; }
+  td.dec { min-width: 170px; }
+  select, textarea, input { font: inherit; width: 100%; padding: 6px; border: 1px solid #b8c6c9; border-radius: 6px; }
+  textarea { margin-top: 6px; min-height: 54px; resize: vertical; }
+  .bar { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); padding: 10px 20px; }
+  .bar div { max-width: 1100px; margin: 0 auto; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .bar input { width: 260px; }
+  button { font: inherit; background: var(--teal); color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+  #progress { color: var(--muted); }
+  .note { color: var(--muted); font-size: .9rem; }
+  @media (max-width: 760px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border-top: 0; } tr { border-top: 2px solid var(--line); margin-bottom: 10px; } td::before { content: attr(data-h); display: block; font-weight: 600; color: var(--teal); } }
+  @media print { .bar, button { display: none; } }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bedside Ready: nurse review pack for the Clinical Skills Lab</h1>
+  <p>Prepared 21 December 2026 for a US-licensed registered nurse reviewer</p>
+</header>
+<div class="bar"><div>
+  <label>Reviewer name and licence state <input id="reviewer" placeholder="e.g. Jane Doe, RN (NM)"></label>
+  <span id="progress"></span>
+  <button id="download">Download my decisions</button>
+</div></div>
+<main id="main"></main>
+<script>
+const intro = `
+<h2>How to use this pack</h2>
+<p>This pack needs a US-licensed registered nurse, ideally a nurse educator, to make 33 clinical judgement calls before Bedside Ready launches. Each one takes a minute or two.</p>
+<p>Bedside Ready is a study app for the NCLEX-RN. Its Clinical Skills Lab uses fictional patients across four activities: 36 red flag cases, 21 one-page clinical maps, 5 virtual shifts and 16 animated bedside episodes. A clinical review has already checked all of it against current US practice, and the clear errors it found are corrected (next section).</p>
+<p>What is left are the cases where reasonable sources or educators differ, or where the NCLEX's conventional answer and newer guidance part ways. For each row:</p>
+<ol>
+<li>Read what the app teaches now and the other view.</li>
+<li>In the Decision column, choose <b>Keep</b>, <b>Change</b> or <b>Discuss</b>.</li>
+<li>For Change, write in the box what it should say.</li>
+</ol>
+<p>The Recommendation column is the reviewer's suggestion, not a decision. Where the app has to pick one answer for the NCLEX, the question is which answer a new graduate should give on the exam and at the bedside.</p>
+<p class="note">Your choices are saved in this browser as you go. When you finish, press <b>Download my decisions</b> and send the file back.</p>`;
+
+const corrected = [
+ ["All activities","Magnesium units","Mixed mEq/L and mg/dL","mg/dL throughout, with mEq/L in brackets where helpful"],
+ ["All activities","Therapeutic magnesium in preeclampsia","\"4-7 mg/dL\" in three places","4.8-8.4 mg/dL (4-7 mEq/L); reflexes lost near 9.6-12 mg/dL"],
+ ["Red flags","Hypokalemia after diuresis","Magnesium 1.1 mEq/L (1.3-2.1)","Magnesium 1.3 mg/dL (1.5-2.5)"],
+ ["Red flags","Adrenal crisis after stopping prednisone","\"Steroid withdrawal suppresses ACTH\"","Long-term prednisone suppresses ACTH, not aldosterone, so potassium usually stays normal"],
+ ["Red flags","Infant with bronchiolitis","\"Pauses of 15 seconds or more need action now\"","Apnea is a known danger of RSV; long pauses while tiring and desaturating mean she may stop breathing"],
+ ["Red flags","Meningococcal rash","Glucose explanation mentioned drowsiness the case never describes","Reference removed"],
+ ["Red flags","Alcohol withdrawal after hip surgery","Title said day 3; the case says 2 days","\"Two days after hip surgery\""],
+ ["Red flags","Cirrhosis with rising ammonia","\"Lorazepam is cleared by the liver\"","Any benzodiazepine deepens encephalopathy and masks a falling level of consciousness"],
+ ["Red flags","Oxytocin tachysystole","Variability \"(3/min amplitude)\"","\"(amplitude 3 beats/min)\""],
+ ["Clinical maps","Seizures","Magnesium 1.5-2.5 mEq/L","1.6-2.6 mg/dL"],
+ ["Clinical maps","Seizures","Missed doses \"the commonest cause of status\"","\"A common cause of status in known epilepsy\""],
+ ["Clinical maps","HHS","Osmolality above 320 \"(2024 criteria accept above 300)\"","Total osmolality above 320, or calculated effective osmolality above 300 (2024 criteria)"],
+ ["Clinical maps","DKA","Glucose \"usually above 250 mg/dL\"","200 mg/dL or more, or known diabetes (older sources say 250)"],
+ ["Virtual shifts","Mother-baby: preeclampsia on magnesium","BP 162/108 with no treatment mentioned","Labetalol 20 mg IV given per the severe-range protocol at 0640"],
+ ["Virtual shifts","Mother-baby: magnesium level","9.6 mEq/L","11.6 mg/dL"],
+ ["Virtual shifts","Med-surg night: end handover","Magnesium 1.2 then 1.8 mEq/L","1.4 then 2.0 mg/dL"],
+ ["Virtual shifts","Med-surg day: diabetic patient","A1c 9.4% flagged as a red flag, though its explanation says it does not change today's care","Not flagged; still taught as the focus of her diabetes teaching"],
+ ["Virtual shifts","Mental health: alcohol withdrawal","\"Entering the 48-72 hour window\" at 37 hours","\"Approaching the 48-96 hour window\""],
+ ["Bedside episodes","Preeclampsia on magnesium","Wrong option \"Give oral nifedipine...\", wrong only because it was not prescribed","\"Give a second dose of acetaminophen and recheck the pressure in 1 hour\""],
+ ["Bedside episodes","Pulmonary embolism","Tachycardia \"the most common sign of PE\"","\"A common sign\" (tachypnea is the most common)"],
+ ["Bedside episodes","Stroke before alteplase","Labetalol \"if the pressure is above 185 over 110\"","If systolic above 185 <b>or</b> diastolic above 110"],
+ ["Bedside episodes","Patient names","Two patients shared a name with a patient elsewhere","Renamed"],
+];
+
+const sections = [
+ {id:"rf", title:"Red flag cases", lead:"In these cases the student taps every concerning finding, then picks the best first action from four. Eight calls need a decision.",
+  cols:["Case","What the app teaches","The other view","Recommendation"], rows:[
+  ["Anaphylaxis during IV ceftriaxone","Best first action: stop the infusion. IM epinephrine is in the explanation, not the options.","Current guidance stresses that epinephrine must never be delayed; some educators key \"give IM epinephrine\".","Keep: NCLEX conventionally keys stopping the infusion, and epinephrine is not an option here."],
+  ["Meningococcal rash","Best: droplet precautions and immediate IV antibiotics.","She is in compensated shock (HR 148, refill 4 s); some would put IV access and a fluid bolus first.","Keep; add \"and fluids\" to the explanation."],
+  ["Inferior STEMI in the ED","Best: report the ST elevation now so the cath team is activated.","Many NCLEX items key \"chew aspirin 324 mg\" first in a suspected MI.","Keep (aspirin is not an option); mention aspirin in the explanation."],
+  ["COPD patient drowsy on extra oxygen, in a clinic","Best: turn the oxygen back to 2 L/min and notify the provider.","Drowsy with RR 10 in a clinic may need 911 or ED transfer at the same time.","Keep; change to \"notify the provider immediately\"."],
+  ["Tension pneumothorax after a central line","Best: call the provider for needle decompression.","Some would raise the oxygen first (SpO2 85% on 2 L/min) while calling.","Keep: definitive treatment is the priority, and raising oxygen is not an option."],
+  ["Depressed patient suddenly calm","Best: ask directly about suicidal thoughts and a plan.","Some key one-to-one observation or removing means first.","Keep: direct assessment is the standard first step and sets the observation level."],
+  ["Compartment syndrome after tibia fracture","Capillary refill 4 s is flagged as a red flag.","Refill is often preserved until late, so it is a weak sign.","Keep flagged; add \"a late sign\" to its explanation."],
+  ["Asthma with rising PaCO2","PaO2 62 \"confirms worsening ventilation\".","Hypoxemia shows failing gas exchange (V/Q mismatch) more than ventilation.","Reword to \"confirms gas exchange is failing\"."],
+ ]},
+ {id:"map", title:"Clinical maps", lead:"Each map is one page on a condition, from the pathophysiology to common exam mistakes. Six calls need a decision, mostly where newer guidance has moved away from what textbooks still print.",
+  cols:["Map","What the app teaches","The other view","Recommendation"], rows:[
+  ["Pulmonary embolism, medications","Andexanet alfa is the antidote for apixaban and rivaroxaban.","US availability of andexanet may have changed; many centers use 4-factor PCC. Not confirmed by the review.","Check current status; consider \"andexanet alfa or 4-factor PCC per protocol\"."],
+  ["Asthma, medications and mistakes","\"Only a short-acting bronchodilator (albuterol) rescues.\"","Since NAEPP 2020 and GINA, budesonide-formoterol as the reliever is preferred for many patients.","\"Only a fast-acting bronchodilator rescues (usually albuterol; some plans use budesonide-formoterol)\"; keep salmeterol as never for rescue."],
+  ["Myocardial infarction, tests","New left bundle branch block is listed with ST elevation.","Since 2013, ACC/AHA no longer treat new LBBB alone as a STEMI equivalent; many NCLEX texts still list it.","Soften to \"new LBBB raises concern\"."],
+  ["Heart failure, interventions","Sodium \"commonly under 2 g/day\".","The 2022 guideline advises avoiding excess sodium without a firm number; strict restriction showed no benefit.","Keep (NCLEX still uses 2 g); add \"as ordered\"."],
+  ["Stroke, interventions","Head of bed 30 degrees when there is aspiration or ICP risk.","A large trial found no outcome difference between flat and elevated in ischemic stroke.","Keep: the wording is already conditional."],
+  ["Stroke, tests","Glucose below 60 mg/dL can mimic stroke.","The alteplase exclusion is below 50 mg/dL.","Keep: the bullet is about mimics, and both figures are used."],
+ ]},
+ {id:"shift", title:"Virtual shifts", lead:"In each shift the student takes report on four patients, decides who to see first, delegates tasks, assesses each patient, handles an emergency and hands over. The review found the patient orders and delegation sound under NCSBN principles; eight calls need a decision.",
+  cols:["Shift and patient","What the app teaches","The other view","Recommendation"], rows:[
+  ["Med-surg day: order of patients 2 and 3","The diabetic patient with mealtime lispro due is seen before the day-2 knee replacement patient whose compression devices were off since 0200.","The gap in DVT prevention makes him an actual risk who should come second.","Keep: he is stable and on enoxaparin, while mealtime insulin has a fixed window."],
+  ["Mother-baby: suspected DVT on discharge day","Best: keep her resting in bed and call the provider.","Current guidance does not require strict bed rest once anticoagulation starts.","Keep as the NCLEX answer before evaluation, or change to \"limit activity until evaluated\"."],
+  ["Pediatrics: acute chest syndrome","Oxygen to keep SpO2 at 95% or above.","Many pediatric protocols target 92% or 94% and above.","Reviewer's call; the event and handover agree on 95%."],
+  ["Pediatrics: same patient","IV fluids at 100 mL/h for 26 kg, about 1.5 times maintenance.","Overhydration raises the risk of acute chest syndrome; guidance suggests 1 to 1.5 times maintenance.","Keep (within range), or lower to about 85 mL/h."],
+  ["Mother-baby: magnesium toxicity","Best: stop the infusion, stay and call the provider; calcium gluconate comes next.","Some put airway support or oxygen alongside stopping the drip (RR 11, drowsy).","Keep: stopping magnesium first is the standard key."],
+  ["Mental health: alcohol withdrawal, CIWA-Ar 22","Best: call the provider, as the protocol says for scores of 20 or more.","Some would give the protocol lorazepam dose first, then call.","Keep: oral doses have failed and the protocol says to call."],
+  ["Mother-baby: newborn glucose 38 mg/dL","Feed again and recheck 1 hour after the feed.","Many units now give 40% dextrose gel first for 35-45 mg/dL.","Keep; mention dextrose gel per protocol in the explanation."],
+  ["Med-surg day: end handover","A heparin infusion starts 4.5 hours after enoxaparin 30 mg.","Many providers switch to therapeutic enoxaparin or a DOAC, or time heparin to the next dose.","Keep (the provider ordered it); optionally name anti-Xa or aPTT monitoring per protocol."],
+ ]},
+ {id:"watch", title:"Watch, Pause and Decide episodes", lead:"Each episode is a short animated scene at the bedside. It pauses for the student to say what they notice or choose the best action, then plays on as if the best action was taken. Seven calls need a decision.",
+  cols:["Episode","What the app teaches","The other view","Recommendation"], rows:[
+  ["Insulin hypoglycemia (\"Shaky after lunch\")","First: check the capillary glucose, because the meter is at hand.","A symptomatic patient on insulin can be treated first, so treatment is never delayed.","Keep: the reason says without a meter you would treat on symptoms."],
+  ["PCA opioid respiratory depression (\"The quiet snore\")","First: stimulate and coach breathing. Next: stop the PCA, then give diluted naloxone in small doses.","Some key stopping the PCA as the very first act.","Keep: stimulation takes seconds; stopping the pump is in the next decision."],
+  ["Infant with bronchiolitis, apnea","Stimulate first; if he does not breathe, start bag-mask breaths.","Apnea with desaturation and HR 88 may call for bag-mask breaths at once.","Keep: brief stimulation is standard for an apneic infant; bag-mask follows within seconds."],
+  ["Infant with bronchiolitis, distress","First: suction the nose and keep the head raised, before oxygen.","Some key oxygen first for a low saturation.","Keep: suctioning often lifts the saturation, and the story adds oxygen next."],
+  ["Postpartum hemorrhage","Massage the fundus, then increase the oxytocin as prescribed and notify the provider.","Many units would also activate the hemorrhage protocol or rapid response early.","Add \"activate the hemorrhage protocol per policy\" to the narration."],
+  ["In-hospital cardiac arrest","VF; one shock, 2 more minutes of CPR, then sinus rhythm at the rhythm check.","Return of circulation after one shock is possible but optimistic.","Keep: it shows a good outcome after good care; the debrief stresses early shocks."],
+  ["Delirium at night in an older patient","After guiding her back to bed: oxygen by cannula, head of bed raised, notify the provider.","Raising the head of the bed for a confused patient at fall risk may need a bed alarm and low bed as well.","Keep; optionally add the bed alarm to the narration."],
+ ]},
+ {id:"conv", title:"App-wide conventions", lead:"These rules apply across the whole Skills Lab. A change here is made everywhere at once.",
+  cols:["Convention","What the app does now","Question for the reviewer"], rows:[
+  ["Capillary refill cut-off","Mixed. Some text says normal is \"2 seconds or less\" and flags \"over 2 seconds\"; other text flags \"over 3 seconds\" and calls 3 seconds borderline.","Which single cut-off should the app teach? Suggested: normal is 2 seconds or less in children; above 3 seconds is concerning in adults."],
+  ["Magnesium units","mg/dL everywhere; the preeclampsia therapeutic range also shows mEq/L (4.8-8.4 mg/dL, 4-7 mEq/L).","Is mg/dL the right primary unit for US students?"],
+  ["Infant respiratory rate","Content checks treat 60 breaths/min or more as a red flag in infants.","Is 60 the right threshold for the age groups used (6 weeks to 12 months)?"],
+  ["Exam answer versus current practice","Where practice varies, the app keys the classic NCLEX answer and names the newer practice in the explanation.","Is this the right policy for a prep app?"],
+ ]},
+];
+
+const KEY = "bedside-ready-review-v1";
+const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
+let html = intro;
+html += `<h2>Already corrected</h2><p>The review corrected 22 clear errors on 21 December 2026. None changed which answer is keyed best. They are listed so the reviewer can confirm them; note anything that looks wrong at the end of the pack.</p>
+<table><thead><tr><th>Activity</th><th>Item</th><th>Was</th><th>Now</th></tr></thead><tbody>` +
+  corrected.map(r => `<tr>${r.map((c,i)=>`<td data-h="${["Activity","Item","Was","Now"][i]}">${c}</td>`).join("")}</tr>`).join("") + `</tbody></table>`;
+for (const s of sections) {
+  html += `<h2>${s.title}</h2><p>${s.lead}</p><table><thead><tr>${s.cols.map(c=>`<th>${c}</th>`).join("")}<th>Decision</th></tr></thead><tbody>`;
+  s.rows.forEach((r, i) => {
+    const id = `${s.id}${i+1}`;
+    html += `<tr>${r.map((c,j)=>`<td data-h="${s.cols[j]}">${j===0?`<b>${c}</b>`:c}</td>`).join("")}
+      <td class="dec" data-h="Decision"><select data-id="${id}"><option value="">Choose…</option><option>Keep</option><option>Change</option><option>Discuss</option></select>
+      <textarea data-note="${id}" placeholder="What it should say, or why"></textarea></td></tr>`;
+  });
+  html += `</tbody></table>`;
+}
+html += `<h2>Anything else</h2><p>Note any correction above that looks wrong, or anything else you noticed.</p><textarea data-note="other" style="min-height:120px"></textarea>
+<p class="note">When every row has a decision, the developer will make the agreed changes and record the reviewer's name and the review date in the app's release notes.</p>`;
+document.getElementById("main").innerHTML = html;
+
+const rows = [];
+sections.forEach(s => s.rows.forEach((r,i) => rows.push({id:`${s.id}${i+1}`, section:s.title, item:r[0]})));
+const rev = document.getElementById("reviewer");
+rev.value = saved.reviewer || "";
+document.querySelectorAll("select[data-id]").forEach(el => el.value = saved[el.dataset.id] || "");
+document.querySelectorAll("textarea[data-note]").forEach(el => el.value = saved["n_"+el.dataset.note] || "");
+function save() {
+  const d = {reviewer: rev.value};
+  document.querySelectorAll("select[data-id]").forEach(el => d[el.dataset.id] = el.value);
+  document.querySelectorAll("textarea[data-note]").forEach(el => d["n_"+el.dataset.note] = el.value);
+  localStorage.setItem(KEY, JSON.stringify(d));
+  const done = rows.filter(r => d[r.id]).length;
+  document.getElementById("progress").textContent = `${done} of ${rows.length} decided`;
+  return d;
+}
+document.addEventListener("input", save);
+document.addEventListener("change", save);
+save();
+document.getElementById("download").onclick = () => {
+  const d = save();
+  let out = `Bedside Ready nurse review decisions\nReviewer: ${d.reviewer || "(not given)"}\nDate: ${new Date().toISOString().slice(0,10)}\n`;
+  let sec = "";
+  for (const r of rows) {
+    if (r.section !== sec) { sec = r.section; out += `\n== ${sec} ==\n`; }
+    out += `- ${r.item}: ${d[r.id] || "(no decision)"}${d["n_"+r.id] ? `\n    ${d["n_"+r.id].replace(/\n/g,"\n    ")}` : ""}\n`;
+  }
+  if (d.n_other) out += `\n== Anything else ==\n${d.n_other}\n`;
+  const a = document.createElement("a");
+  a.href = URL.createObjectURL(new Blob([out], {type:"text/plain"}));
+  a.download = "bedside-ready-review-decisions.txt";
+  a.click();
+};
+</script>
+</body>
+</html>
