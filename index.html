@@ -3563,6 +3563,9 @@ const sections = [
  ]},
 ];
 
+// Sections from sheet 09 on carry no cols of their own: they use the sheet table.
+for (const s of sections) s.cols = s.cols || ["Item","What the app teaches","The other view","Recommendation"];
+
 const KEY = "bedside-ready-review-v1";
 const saved = JSON.parse(localStorage.getItem(KEY) || "{}");
 let html = intro;
