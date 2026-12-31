@@ -1,0 +1,192 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>Bedside Ready: coverage against the 2026 NCLEX-RN Test Plan</title>
+<style>
+  :root { --teal: #015160; --ink: #1d2b30; --muted: #5b6b70; --line: #d9e2e4; --bg: #f6f8f8; }
+  * { box-sizing: border-box; }
+  body { margin: 0; font: 16px/1.5 -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif; color: var(--ink); background: var(--bg); }
+  header { background: var(--teal); color: #fff; padding: 28px 20px; }
+  header h1 { margin: 0 auto; max-width: 1100px; font-size: 1.6rem; }
+  header p { margin: 6px auto 0; max-width: 1100px; opacity: .85; }
+  main { max-width: 1100px; margin: 0 auto; padding: 8px 20px 60px; }
+  h2 { color: var(--teal); margin-top: 40px; border-bottom: 2px solid var(--line); padding-bottom: 6px; }
+  table { width: 100%; border-collapse: collapse; background: #fff; font-size: .92rem; }
+  th, td { border: 1px solid var(--line); padding: 8px 10px; vertical-align: top; text-align: left; }
+  th { background: #eaf1f2; }
+  td.dec { min-width: 170px; }
+  select, textarea, input { font: inherit; width: 100%; padding: 6px; border: 1px solid #b8c6c9; border-radius: 6px; }
+  textarea { margin-top: 6px; min-height: 54px; resize: vertical; }
+  .bar { position: sticky; top: 0; z-index: 2; background: #fff; border-bottom: 1px solid var(--line); padding: 10px 20px; }
+  .bar div { max-width: 1100px; margin: 0 auto; display: flex; gap: 12px; align-items: center; flex-wrap: wrap; }
+  .bar input { width: 260px; }
+  button { font: inherit; background: var(--teal); color: #fff; border: 0; border-radius: 6px; padding: 8px 14px; cursor: pointer; }
+  #progress { color: var(--muted); }
+  .note { color: var(--muted); font-size: .9rem; }
+  @media (max-width: 760px) { table, thead, tbody, tr, th, td { display: block; } thead { display: none; } td { border-top: 0; } tr { border-top: 2px solid var(--line); margin-bottom: 10px; } td::before { content: attr(data-h); display: block; font-weight: 600; color: var(--teal); } }
+  @media print { .bar, button { display: none; } }
+  [hidden] { display: none !important; }
+  header a { color: #fff; }
+  .bar .filters { margin-top: 8px; font-size: .92rem; }
+  .bar .filters select { width: auto; max-width: 100%; }
+  .bar .filters input[type=checkbox] { width: auto; }
+  .bar .filters .chk { display: flex; gap: 6px; align-items: center; }
+  .tag { display: inline-block; font-size: .78rem; padding: 1px 7px; border-radius: 10px; background: #eaf1f2; color: var(--teal); margin-right: 4px; }
+  .tag.hi { background: #fbe9e7; color: #8a2a12; }
+  .meta { margin: -4px 0 8px; }
+  .toc { columns: 2 340px; padding-left: 22px; font-size: .92rem; }
+  .toc li { break-inside: avoid; margin-bottom: 4px; }
+  .count { color: var(--muted); }
+  details { margin-top: 12px; }
+  summary { cursor: pointer; color: var(--teal); font-weight: 600; }
+  h3 { color: var(--teal); }
+  .wide { overflow-x: auto; }
+  code { font-size: .88em; background: #eaf1f2; padding: 0 4px; border-radius: 4px; }
+  li { margin-bottom: 4px; }
+  .caveat { background: #fff8e1; border: 1px solid #f0d58a; border-radius: 8px; padding: 10px 14px; }
+</style>
+</head>
+<body>
+<header>
+  <h1>Bedside Ready: content coverage against the 2026 NCLEX-RN Test Plan</h1>
+  <p>Audit of 31 December 2026 · <a href="index.html">Back to the nurse review pack</a></p>
+</header>
+<main>
+<p class="caveat">This report is the developer’s own audit, not a clinical review or an accreditation. Section 0 says which figures were counted from the app’s content and which are estimates from keyword searches (expect about ±30% on those).</p>
+<p>Audit date: 2026-12-31. Read-only. No repository file was changed.</p>
+<h2>0. What I verified and what I inferred</h2>
+<p><b>Verified:</b></p>
+<ul>
+<li><b>The test plan in force.</b> This is the <b>2026 NCLEX-RN Test Plan</b>, effective <b>April 1, 2026 to March 31, 2029</b>. I downloaded the PDF from nclex.com/test-plans (<code>/files/2026_rn_test-plan.pdf</code>) and read it as text. The Client Needs ranges are the same as in 2023. Three changes matter here:
+<ul>
+<li>The subcategory is now called <b>"Safety and Infection Prevention and Control"</b>. The app still uses "Safety and Infection Control", which is a terminology mismatch.
+<li>There is a new Management of Care activity statement on <b>unbiased care and equal access</b> ("regardless of culture/ethnicity, sexual orientation, gender identity…").
+<li>Physiological Adaptation names <b>internal monitoring devices</b> ("intracranial pressure monitor, intrauterine pressure catheter").
+</ul>
+<li><b>Content totals.</b> All counts below come from scripts run on the repo:
+<ul>
+<li>3,029 bank items and 35 cases across the 10 batches.
+<li>66 sheets, all with status <code>pending</code>. None sets <code>status: 'approved'</code>, so every sheet is shown only under the review flag.
+<li>35 lessons.
+<li>137 Sim Lab files with about 362–369 scenarios. The two figures come from two regex passes.
+<li>21 Clinical Maps, 36 red-flag cases, 5 shifts and 16 "Watch" episodes.
+<li>122 drug cards, 8 ward scenarios, 6 Who First? boards and 16 ECG rhythms. The ECG rhythms include no paced rhythm.
+<li>26 study guides.
+</ul>
+<li><b>Bank Client Needs mix (verified):</b>
+</ul>
+<div class="wide"><table><thead><tr><th>Client Needs</th><th>2026 plan</th><th>Bank now</th><th>Note</th></tr></thead><tbody>
+<tr><td data-h="Client Needs">Management of Care</td><td data-h="2026 plan">15–21%</td><td data-h="Bank now">466 (15.4%)</td><td data-h="Note">at the floor</td></tr>
+<tr><td data-h="Client Needs">Safety and Infection Prevention and Control</td><td data-h="2026 plan">10–16%</td><td data-h="Bank now">314 (10.4%)</td><td data-h="Note">at the floor</td></tr>
+<tr><td data-h="Client Needs">Health Promotion and Maintenance</td><td data-h="2026 plan">6–12%</td><td data-h="Bank now">391 (12.9%)</td><td data-h="Note">over</td></tr>
+<tr><td data-h="Client Needs">Psychosocial Integrity</td><td data-h="2026 plan">6–12%</td><td data-h="Bank now">195 (6.4%)</td><td data-h="Note">at the floor</td></tr>
+<tr><td data-h="Client Needs">Basic Care and Comfort</td><td data-h="2026 plan">6–12%</td><td data-h="Bank now">192 (6.3%)</td><td data-h="Note">at the floor</td></tr>
+<tr><td data-h="Client Needs">Pharmacological and Parenteral Therapies</td><td data-h="2026 plan">13–19%</td><td data-h="Bank now">496 (16.4%)</td><td data-h="Note">mid</td></tr>
+<tr><td data-h="Client Needs">Reduction of Risk Potential</td><td data-h="2026 plan">9–15%</td><td data-h="Bank now">292 (9.6%)</td><td data-h="Note">at the floor</td></tr>
+<tr><td data-h="Client Needs">Physiological Adaptation</td><td data-h="2026 plan">11–17%</td><td data-h="Bank now">683 (22.5%)</td><td data-h="Note">well over</td></tr>
+</tbody></table></div>
+<p>The repo <code>CLAUDE.md</code> table is out of date: it still shows 2,962 items, with Pharm at 449 and Physiological Adaptation at 669. The a5 batch (Cardiac Sim Lab cases) added items since. Four categories sit just above their floors and well below the plan midpoints (MoC 18, Safety 13, Psychosocial 9, Basic Care 9, RRP 12). Physiological Adaptation is about 8 points over its midpoint.</p>
+<p><b>Inferred (approximate):</b></p>
+<ul>
+<li><b>Bank counts per topic or test-plan heading.</b> These are regex keyword hits on topic + stem. The scripts and their outputs are kept with the developer’s audit notes.
+<ul>
+<li>The topic field is unreliable. About 900 distinct topics exist, and 270 items are just "Adult Health". Keyword hits are therefore the better signal.
+<li>Expect ±30% error. Small counts (0–5) are reliable as "thin". Large counts may be inflated.
+<li>I removed the false positives I found, for example "precautions" matching "cauti", "laboratory" matching "labor", "respiratory" matching "respirator" and "tumor necrosis" matching tumour.
+</ul>
+<li><b>Feature to subcategory mapping.</b> I assigned each sim, lesson and sheet to a Client Needs subcategory by its title and section. That assignment is my judgement.
+<li><b>Not checked:</b> drills (1,859 variants), flashcards, study-guide body text, the contents of each Fetal Lab lesson, and whether the content is clinically accurate.
+</ul>
+<h2>1. Coverage by Client Needs subcategory</h2>
+<p>Abbreviations: bank = items tagged with the subcategory; Sheets = Clinical Study Sheets; Sims = Sim Lab scenarios. Other feature types are named in full.</p>
+<div class="wide"><table><thead><tr><th>Subcategory</th><th>Bank</th><th>Sheets</th><th>Lessons</th><th>Sims</th><th>Other</th><th>Rating</th></tr></thead><tbody>
+<tr><td data-h="Subcategory"><b>Management of Care</b> (15–21%)</td><td data-h="Bank">466</td><td data-h="Sheets">0</td><td data-h="Lessons">0</td><td data-h="Sims">~22 (delegation 11, prioritization 10)</td><td data-h="Other">6 Who First? boards, 5 shifts, guides: Delegation, Prioritization</td><td data-h="Rating"><b>Thin in format, good in item count.</b> About 146–177 items on delegation, assignment or supervision, and about 138 on priority. Weak headings: Advocacy (~3), Ethics (~9), Confidentiality (~11), Case management (~13), Advance directives (~12), and <b>unbiased care / health equity (0–1, new in 2026)</b>. No sheet and no Clinical Tutor lesson.</td></tr>
+<tr><td data-h="Subcategory"><b>Safety and Infection Prevention and Control</b> (10–16%)</td><td data-h="Bank">314</td><td data-h="Sheets">1 (latex allergy)</td><td data-h="Lessons">1 (precautions/PPE)</td><td data-h="Sims">~30 (isolation 12, emergencies 15, C. diff 2)</td><td data-h="Other">guides: Isolation Precautions, Emergency Response; red flags (safety) 12</td><td data-h="Rating"><b>Thin.</b> Only ~31 items name a precaution type. Incident reporting ~3, client ID ~7, ergonomics ~8, allergies ~6, surgical asepsis ~6, CLABSI/CAUTI ~5. Fire, disaster and security are well covered by sims. No infection sheet.</td></tr>
+<tr><td data-h="Subcategory"><b>Health Promotion and Maintenance</b> (6–12%)</td><td data-h="Bank">391</td><td data-h="Sheets">~1 (newborn jaundice)</td><td data-h="Lessons">0</td><td data-h="Sims">~37 (prenatal basics, GDM, growth ×7, labor stages, newborn, breastfeeding, postpartum)</td><td data-h="Other">Fetal Monitoring Lab (12 lessons, 4 cases), 1 maternity shift, 1 mother-baby board</td><td data-h="Rating"><b>Well covered in count</b> (over the range), but uneven. Aging process ~3, high-risk behaviors ~0, lifestyle ~10, screening ~19. Growth and development is good (54) and so is the perinatal area (195).</td></tr>
+<tr><td data-h="Subcategory"><b>Psychosocial Integrity</b> (6–12%)</td><td data-h="Bank">195</td><td data-h="Sheets">9 (incl. postpartum depression)</td><td data-h="Lessons">4</td><td data-h="Sims">~16 crisis + 9 communication</td><td data-h="Other">3 maps, 1 mental-health shift, Watch (mental safety) 4</td><td data-h="Rating"><b>Thin.</b> At the floor. Crisis intervention ~1, cultural ~1–12, religious/spiritual 0, end-of-life ~3 in this category (~13 bank-wide), grief ~5, support systems ~2, behavioral interventions ~7, personality disorders ~7, ADHD/autism ~1.</td></tr>
+<tr><td data-h="Subcategory"><b>Basic Care and Comfort</b> (6–12%)</td><td data-h="Bank">192</td><td data-h="Sheets">1 (pressure injury)</td><td data-h="Lessons">3 (assistive devices, pain/comfort, enteral)</td><td data-h="Sims">~30 (positioning 20, ostomy, skin, NG tube)</td><td data-h="Other">—</td><td data-h="Rating"><b>Thin.</b> At the floor. Postmortem care ~1, complementary therapies ~1, irrigations ~1–4, sleep ~9, hygiene ~10, orthopedic devices weak. All six of these are explicit 2026 activity statements.</td></tr>
+<tr><td data-h="Subcategory"><b>Pharmacological and Parenteral Therapies</b> (13–19%)</td><td data-h="Bank">496</td><td data-h="Sheets">5 (digoxin toxicity, HIT, lithium, TPN, transfusion reaction)</td><td data-h="Lessons">~6</td><td data-h="Sims">~77 (23 drug-class sims)</td><td data-h="Other">122 drug cards, red flags (safety) 12</td><td data-h="Rating"><b>Well covered for cardiac, psych, anticoagulant, insulin and antibiotic drugs.</b> Gaps: <b>no antineoplastic, immunosuppressant, antiretroviral, bisphosphonate, gout, tocolytic (other than Mg/nifedipine), Rho(D), antidote (other than naloxone) or vaccine cards.</b> Titration ~8, controlled substances / disposal / med rec ~5, TPN items ~0 in this subcategory.</td></tr>
+<tr><td data-h="Subcategory"><b>Reduction of Risk Potential</b> (9–15%)</td><td data-h="Bank">292</td><td data-h="Sheets">~2 (compartment, wound dehiscence)</td><td data-h="Lessons">~2</td><td data-h="Sims">~13 (chest tube, catheter, wound, trach)</td><td data-h="Other">ECG Lab (16 rhythms, 15 teach modules), Fetal Lab, red flags (adult)</td><td data-h="Rating"><b>Thin.</b> At the floor. Moderate sedation ~6, preop care/teaching ~4, specimen collection ~4, SCD/antiembolism stockings 0–3, peripheral IV ~17. Diagnostics and labs are good (~115 and ~86).</td></tr>
+<tr><td data-h="Subcategory"><b>Physiological Adaptation</b> (11–17%)</td><td data-h="Bank">683</td><td data-h="Sheets">~50</td><td data-h="Lessons">~20</td><td data-h="Sims">~137</td><td data-h="Other">21 maps, 8 ward patients, 35 NGN cases (most here)</td><td data-h="Rating"><b>Over-supplied overall</b>, with specific gaps that the plan names: ventilator care ~10–14, <b>arterial line / CVP 0, CRRT 0</b>, internal monitoring devices (ICP monitor / IUPC) ~1, pacing devices ~13 and no paced ECG strips, radiation therapy ~2, phototherapy ~3, temperature regulation ~1, sodium imbalance ~4, Mg ~1.</td></tr>
+</tbody></table></div>
+<h2>2. The reviewer's seven named areas</h2>
+<div class="wide"><table><thead><tr><th>Area</th><th>Sheets</th><th>Bank (keyword hits)</th><th>Other content</th><th>Verdict</th></tr></thead><tbody>
+<tr><td data-h="Area"><b>Musculoskeletal</b></td><td data-h="Sheets">1 (compartment syndrome)</td><td data-h="Bank (keyword hits)">fracture/cast/traction ~20–36, arthroplasty 15, hip fracture 5, crutch/cane/walker 14, OA/RA 6, amputation 4, compartment 4, scoliosis/DDH 4, osteoporosis 1–3, osteomyelitis 2, gout 1, fat embolism 1, laminectomy 2</td><td data-h="Other content">Lesson: assistive devices. Sims: hip precautions / AKA positioning (2), cast in a 4-year-old (1). Red flags: post hip replacement, post hip surgery. No MSK drug cards.</td><td data-h="Verdict"><b>Gap confirmed.</b> The weakest body system: one sheet, and almost no osteoporosis, gout, RA, osteomyelitis or traction items.</td></tr>
+<tr><td data-h="Area"><b>Critical care</b></td><td data-h="Sheets">2 tagged (sepsis, opioid respiratory depression), plus ARDS, cardiogenic shock, tamponade, burns, ICP and DKA under other systems</td><td data-h="Bank (keyword hits)">ventilator 14, ARDS 12, shock 24, pacemaker/ICD 13, vasopressor/titration 8, CPR/code 6, DIC 1, EVD/ICP monitor 1, <b>arterial line 0, CVP 0, CRRT 0</b></td><td data-h="Other content">Sims: VT/VF code, EVD, tracheostomy (2), hypertensive emergency. Lessons: MAP/fluids, lactate, sepsis. ECG Lab. Ward: septic shock.</td><td data-h="Verdict"><b>Partial.</b> Shock and sepsis are strong. Ventilator, hemodynamic monitoring, art line, CRRT and pacing are explicit 2026 statements with almost no content.</td></tr>
+<tr><td data-h="Area"><b>Renal</b></td><td data-h="Sheets">3 (AKI, CKD, peritoneal dialysis)</td><td data-h="Bank (keyword hits)">AKI 19, dialysis 30 (HD 14), CKD ~4, UTI 8, BPH/TURP 5, GN/nephrotic 4, transplant 4, stones 1, CRRT 0</td><td data-h="Other content">Sims: 5 renal files with 19 scenarios (HD, PD, stones, urosepsis), urinary catheter 2. Maps: AKI, CKD. Ward: hyperkalemia/CKD. Lesson: EPO/CKD.</td><td data-h="Verdict"><b>Partial.</b> The sims are strong. Sheets lack <b>hemodialysis</b> (explicit in the plan; PD has a sheet and HD does not), UTI/pyelonephritis, stones, BPH/TURP/CBI and peds GN/nephrotic.</td></tr>
+<tr><td data-h="Area"><b>Maternity</b></td><td data-h="Sheets">4 (fetal monitoring, PPH, preeclampsia, preterm labor), plus newborn jaundice and postpartum depression filed elsewhere</td><td data-h="Bank (keyword hits)">254 in the maternity category; preeclampsia 43, PPH 19, FHR 22, GDM 7, Rh/bilirubin 7, <b>previa/abruption 0, ectopic 1, cord prolapse 0, shoulder dystocia 1, HELLP 1, hyperemesis 1</b></td><td data-h="Other content">About 48 sim scenarios (antepartum 12, labor 14, postpartum 10, newborn 7, breastfeeding 3, positioning 2). Fetal Lab: 12 lessons, 4 cases. 6 NGN cases. 1 shift, 1 board, 1 ward patient.</td><td data-h="Verdict"><b>Strong for preeclampsia, PPH and FHR. Gaps</b> in antepartum bleeding and obstetric emergencies in the bank (near 0) and in sheets. GDM is thin.</td></tr>
+<tr><td data-h="Area"><b>Oncology</b></td><td data-h="Sheets"><b>0 as a system.</b> Neutropenic fever sits under Hematology.</td><td data-h="Bank (keyword hits)">any cancer ~29, chemotherapy ~32 (mostly safe handling), radiation ~10 (much of it radiation <i>safety</i>), neutropenia 8, leukemia/lymphoma 6, breast 3, lung 3, colorectal 0, prostate/testicular 1, <b>oncologic emergencies 1</b>, mucositis 2, thrombocytopenia 4</td><td data-h="Other content">Sims touch it only in passing: SIADH with small-cell lung cancer, neutropenic precautions, shingles during chemo, a 4-year-old on chemo. <b>No antineoplastic drug cards.</b></td><td data-h="Verdict"><b>Gap confirmed.</b> No sheet, no lesson, no drug cards. The plan explicitly names radiation-therapy adverse effects.</td></tr>
+<tr><td data-h="Area"><b>Infection prevention and isolation</b></td><td data-h="Sheets">0. Only latex allergy, meningitis and sepsis touch it.</td><td data-h="Bank (keyword hits)">precaution-type items ~31, infection-topic items ~45, TB 19, MDRO 11, sepsis 49, surgical asepsis 6, CLABSI/CAUTI 5, HIV 5, hepatitis 4, STI 3</td><td data-h="Other content">Sims: 6 isolation files with 12 scenarios, C. diff 2, central line 2, TB 2. Lesson: precautions/PPE. Guide: Isolation Precautions.</td><td data-h="Verdict"><b>Thin in the bank and no sheet.</b> The sims are good. This works better as a <b>decision tool</b> ("organism → precaution → PPE → room → transport") than as a sheet.</td></tr>
+<tr><td data-h="Area"><b>Delegation and management of care</b></td><td data-h="Sheets">0</td><td data-h="Bank (keyword hits)">delegation/assignment ~146–177, priority ~138, consent/legal/ethics ~43, handoff ~43–80</td><td data-h="Other content">Sims: delegation 11, prioritization 10. 6 Who First? boards (1 charge-nurse board). Guides: Delegation &amp; Scope, Prioritization.</td><td data-h="Verdict"><b>Well covered in items and sims.</b> The gaps are a <b>guided teaching format</b> (no Tutor lesson) and the weak headings: advocacy, ethics, health equity, case management. Best served by an interactive "assign the shift" board rather than a sheet.</td></tr>
+</tbody></table></div>
+<h2>3. Prioritized next 20, ranked by exam weight and gap size</h2>
+<ol>
+<li><b>Delegation and assignment trainer (interactive board plus a one-page scope reference, not a sheet).</b> MoC is the largest category (15–21%). The bank is fine, but there is no guided teaching. Use RN / LPN / UAP scope and the 5 rights, scored the same way as Who First?.
+<li><b>"Which precautions?" infection-prevention decision tool plus a companion sheet.</b> Safety is at its 10.4% floor, only ~31 items name a precaution, and no sheet exists. Cover organism → precaution → PPE order → room → transport, including C. diff, TB, measles, varicella, neutropenic and enhanced barrier precautions.
+<li><b>Mechanical ventilation and airway sheet</b> (vent alarms, VAP bundle, suctioning, ETT/trach emergencies). "Monitor and care for clients on a ventilator" and "perform suctioning" are explicit statements. Bank ~14, no sheet.
+<li><b>Hemodialysis and CRRT sheet.</b> This is an explicit 2026 statement. PD has a sheet, HD does not, and CRRT has 0 items.
+<li><b>Hip fracture and total joint replacement sheet</b> (hip precautions, DVT, fat embolism, delirium link). This is a high-yield med-surg and MSK topic. Bank: hip fracture 5, arthroplasty 15. MSK has only one sheet.
+<li><b>Antepartum bleeding: placenta previa vs abruption vs ectopic</b> (sheet with a compare). The bank has 0 previa/abruption items and 1 ectopic. This is a classic NCLEX discrimination.
+<li><b>Oncologic emergencies plus chemo/radiation side effects</b> (TLS, SVC syndrome, cord compression, hypercalcemia, mucositis, bleeding and neutropenic precautions). Oncology has no sheet. Bank: emergencies 1. The plan names radiation therapy explicitly.
+<li><b>Anaphylaxis and shock types compare sheet</b> (hypovolemic, anaphylactic, neurogenic, plus links to the septic and cardiogenic sheets). Anaphylaxis is a top medical emergency. Bank: anaphylaxis 4, hypovolemic 6. Only the latex sheet exists today.
+<li><b>Pacemakers, ICDs and telemetry sheet, plus paced rhythm strips in the ECG Lab.</b> "Manage the care of a client with a pacing device" is explicit. The ECG Lab has 16 rhythms and no paced ones.
+<li><b>Fractures, casts and traction sheet</b> (neurovascular checks, the 5 Ps, osteomyelitis). Orthopedic devices are an explicit Basic Care statement. Bank: cast/traction ~20, osteomyelitis 2.
+<li><b>Obstetric emergencies sheet</b> (cord prolapse, shoulder dystocia, uterine rupture, amniotic fluid embolism, precipitous birth). The plan names "precipitous labor". The bank has about 1 item on these combined, and only sims cover them now.
+<li><b>Sodium and magnesium imbalances sheet</b> (hypo/hypernatremia, hypo/hypermagnesemia). Fluid and electrolytes is a named heading. Sheets cover K, Ca and SIADH only. Bank: sodium ~4, Mg ~1.
+<li><b>Tuberculosis and HIV/AIDS sheet pair.</b> The plan names "AIDS" and "TB" explicitly under response to treatment for infectious disease. Bank: TB 19, HIV 5. Sims: TB 2. No sheets.
+<li><b>Hemodynamic monitoring: arterial line, CVP, PA pressures</b> (sheet, or fold it into #3 as a "critical-care devices" sheet). "Monitor and maintain arterial lines" is explicit. The bank has 0 items.
+<li><b>Spinal cord injury sheet</b> (levels, spinal/neurogenic shock, halo, respiratory risk; links to the autonomic dysreflexia sheet). Bank 18 and an SCI sim, but no sheet.
+<li><b>Gestational diabetes and the infant of a diabetic mother.</b> Bank 7. One antepartum sim and the newborn-glucose sim exist. High-yield.
+<li><b>UTI, pyelonephritis and urosepsis in older adults, with kidney stones.</b> Bank: UTI 8, stones 1. The renal_urinary sim covers it, but there is no sheet. Older-adult confusion is a frequent NCLEX cue.
+<li><b>Neuromuscular disorders compare</b> (myasthenic vs cholinergic crisis, Guillain-Barré ascending paralysis, MS, Parkinson's). Bank: MG 1, GBS 2, MS 1, Parkinson's 3. Sims: 1 Parkinson's/MG file. These are classic NCLEX items.
+<li><b>BPH/TURP and continuous bladder irrigation sheet.</b> Irrigations are an explicit Basic Care statement. Bank: BPH 5, irrigations ~4.
+<li><b>End-of-life, grief and postmortem care (Tutor lesson or sheet).</b> This spans Psychosocial and Basic Care, both at their floors. Bank: end-of-life ~13, postmortem 1, spiritual 0.
+</ol>
+<p>Next tier, outside the top 20:</p>
+<ul>
+<li>Congenital heart defects (bank 6, sims 2)
+<li>Cystic fibrosis (6)
+<li>Peripheral arterial vs venous disease compare (PAD 3, DVT 6)
+<li>Hypertension (22, sims 3, no sheet)
+<li>Child maltreatment (3)
+<li>Hydrocephalus / spina bifida / CP (6)
+<li>Osteoporosis, RA and gout
+<li>IBD, cholecystitis and appendicitis
+<li>Moderate sedation (6)
+<li>Phototherapy procedure (3)
+<li>Cushing / hypothyroid / myxedema (2 / 6)
+</ul>
+<p>Bank-only actions (no new format needed):</p>
+<ul>
+<li>Write items on <b>unbiased care / health equity</b> (new 2026 statement, 0–1 items).
+<li>Write items on complementary therapies, SCD/antiembolism stockings, specimen collection, controlled-substance handling and disposal, medication reconciliation, and titration.
+<li>Rebalance away from Physiological Adaptation into Safety, Psychosocial, Basic Care and RRP.
+<li>Rename "Safety and Infection Control" to "Safety and Infection Prevention and Control". Changing the stored <code>clientNeeds</code> string would need a migration or alias because progress is keyed on it. I have not checked that.
+</ul>
+<h2>4. Thin bank topics (&lt;10 keyword hits)</h2>
+<ul>
+<li><b>MSK:</b> osteoporosis 1–3, OA/RA 6, gout 1, amputation 4, osteomyelitis 2, compartment syndrome 4, fat embolism 1, scoliosis/DDH 4, laminectomy 2
+<li><b>Renal:</b> CKD ~4, UTI 8, stones 1, BPH/TURP 5, GN/nephrotic 4, transplant 4, CRRT 0
+<li><b>Oncology:</b> every subtopic (breast 3, colorectal 0, lung 3, prostate 1, leukemia/lymphoma 6, emergencies 1, mucositis 2, neutropenia 8)
+<li><b>Infection:</b> HIV 5, hepatitis 4, STI 3, surgical asepsis 6, CLABSI/CAUTI 5
+<li><b>Critical care:</b> vasopressors 8, DIC 1, CPR 6, EVD/ICP monitor 1, arterial line 0, CVP 0, trauma 8
+<li><b>Cardiovascular:</b> PAD 3, DVT/venous 6, AAA 3, endocarditis/pericarditis 5, valves 3, AF 9
+<li><b>Respiratory:</b> CF 6, lung cancer 3
+<li><b>Neuro:</b> MS 1, Parkinson's 3, MG 1, GBS 2, ALS 1, migraine 0, eye 1, ear 4
+<li><b>Endocrine:</b> parathyroid 1, Cushing 2, hypothyroid 6
+<li><b>GI:</b> pancreatitis 7, obstruction 8, IBD 2, appendicitis/diverticulitis 4, cholecystitis 5, GERD 6
+<li><b>Heme/immune:</b> anemia 5, lupus 1, thrombocytopenia 4, anaphylaxis 4
+<li><b>Skin:</b> skin cancer 0
+<li><b>Maternity:</b> GDM 7, previa/abruption 0, ectopic 1, cord prolapse 0, dystocia 1, HELLP 1, hyperemesis 1, contraception 3, Rh/jaundice 7
+<li><b>Peds:</b> CHD 6, cleft 3, child abuse 3, poisoning 8, Kawasaki 4, Wilms 2, hydrocephalus/SB/CP 6, muscular dystrophy 0
+<li><b>Psych:</b> eating disorders 9, personality 7, ADHD/autism 1, ECT 2, crisis ~1
+<li><b>Fluids and electrolytes:</b> sodium 4, magnesium (non-OB) 1
+<li><b>Test-plan statements:</b> postmortem 1, complementary (Basic Care) 1, irrigations ~4, SCD/TED 0–3, moderate sedation 6, phototherapy 3, temperature 1, gastric lavage 0, controlled substances / disposal / med rec 5, health equity 0–1
+</ul>
+<p>Sources: the NCSBN 2026 NCLEX-RN Test Plan (<a href="https://www.nclex.com/test-plans,">https://www.nclex.com/test-plans,</a> PDF <code>/files/2026_rn_test-plan.pdf</code>) and the NCSBN publication page (<a href="https://www.ncsbn.org/publications/2026-nclex-rn-test-plan">https://www.ncsbn.org/publications/2026-nclex-rn-test-plan</a>).</p>
+</main>
+</body>
+</html>
